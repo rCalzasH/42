@@ -6,7 +6,7 @@
 /*   By: rcalzas <rcalzas@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 11:08:39 by rcalzas           #+#    #+#             */
-/*   Updated: 2026/11/01 14:18:19 by rcalzas          ###   ########.fr       */
+/*   Updated: 2026/12/10 13:29:46 by rcalzas          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,31 +25,31 @@ static int	ft_ptr_len(uintptr_t num)
 	return (len);
 }
 
-void	ft_put_ptr(uintptr_t num)
+void	ft_put_ptr(uintptr_t num, int fd)
 {
 	if (num >= 16)
 	{
-		ft_put_ptr(num / 16);
-		ft_put_ptr(num % 16);
+		ft_put_ptr(num / 16, fd);
+		ft_put_ptr(num % 16, fd);
 	}
 	else
 	{
 		if (num <= 9)
-			ft_int_putchar((num + '0'));
+			ft_int_putchar((num + '0'), fd);
 		else
-			ft_int_putchar((num - 10 + 'a'));
+			ft_int_putchar((num - 10 + 'a'), fd);
 	}
 }
 
-int	ft_print_ptr(uintptr_t ptr)
+int	ft_print_ptr(uintptr_t ptr, int fd)
 {
 	int	lenght;
 
 	lenght = 0;
 	if (ptr == 0)
-		return (ft_int_putstr("(nil)"));
-	lenght += write(1, "0x", 2);
-	ft_put_ptr(ptr);
+		return (ft_int_putstr("(nil)", fd));
+	lenght += write(fd, "0x", 2);
+	ft_put_ptr(ptr, fd);
 	lenght += ft_ptr_len(ptr);
 	return (lenght);
 }

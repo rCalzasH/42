@@ -6,9 +6,10 @@
 /*   By: rcalzas <rcalzas@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 10:36:36 by rcalzas           #+#    #+#             */
-/*   Updated: 2026/09/25 12:37:03 by rcalzas          ###   ########.fr       */
+/*   Updated: 2026/12/02 11:07:49 by rcalzas          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "libft.h"
 
 static int	ft_count_words(const char *s, char c)
@@ -104,7 +105,7 @@ char	**ft_split(char const *s, char c)
 
 	if (!s)
 	{
-		strs = malloc(sizeof(char) * 1);
+		strs = malloc(sizeof(char *) * 1);
 		if (!strs)
 			return (NULL);
 		*strs = NULL;

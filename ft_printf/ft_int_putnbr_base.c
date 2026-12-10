@@ -6,7 +6,7 @@
 /*   By: rcalzas <rcalzas@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 12:13:52 by rcalzas           #+#    #+#             */
-/*   Updated: 2026/11/04 12:23:46 by rcalzas          ###   ########.fr       */
+/*   Updated: 2026/12/10 13:29:18 by rcalzas          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static unsigned int	ft_strlen(char *str)
 	return (i);
 }
 
-int	ft_int_putnbr_base(long long nbr, char *base, int rv)
+int	ft_int_putnbr_base(long long nbr, char *base, int rv, int fd)
 {
 	unsigned long long	num;
 	char				digit;
@@ -31,14 +31,14 @@ int	ft_int_putnbr_base(long long nbr, char *base, int rv)
 	base_len = ft_strlen(base);
 	if (nbr < 0)
 	{
-		rv += write(1, "-", 1);
+		rv += write(fd, "-", 1);
 		num = nbr * -1;
 	}
 	else
 		num = nbr;
 	if (num >= base_len)
-		rv = ft_int_putnbr_base(num / base_len, base, rv);
+		rv = ft_int_putnbr_base(num / base_len, base, rv, fd);
 	digit = base[num % base_len];
-	rv += write(1, &digit, 1);
+	rv += write(fd, &digit, 1);
 	return (rv);
 }

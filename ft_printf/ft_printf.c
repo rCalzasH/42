@@ -6,33 +6,34 @@
 /*   By: rcalzas <rcalzas@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 23:41:15 by rcalzas           #+#    #+#             */
-/*   Updated: 2026/11/04 12:20:26 by rcalzas          ###   ########.fr       */
+/*   Updated: 2026/12/10 13:35:39 by rcalzas          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_choose_format(char c, va_list list)
+int	ft_choose_format(char c, va_list *list, int fd)
 {
 	if (c == 'c')
-		return (ft_int_putchar(va_arg(list, int)));
+		return (ft_int_putchar(va_arg(*list, int), fd));
 	else if (c == 'd' || c == 'i')
-		return (ft_int_putnbr_base(va_arg(list, int), "0123456789", 0));
+		return (ft_int_putnbr_base(va_arg(*list, int),
+				"0123456789", 0, fd));
 	else if (c == 's')
-		return (ft_int_putstr(va_arg(list, char *)));
+		return (ft_int_putstr(va_arg(*list, char *), fd));
 	else if (c == 'p')
-		return (ft_print_ptr(va_arg(list, uintptr_t)));
+		return (ft_print_ptr(va_arg(*list, uintptr_t), fd));
 	else if (c == 'X')
-		return (ft_int_convert_hex(va_arg(list, unsigned int),
-				"0123456789ABCDEF", 0));
+		return (ft_int_convert_hex(va_arg(*list, unsigned int),
+				"0123456789ABCDEF", 0, fd));
 	else if (c == 'x')
-		return (ft_int_convert_hex(va_arg(list, unsigned int),
-				"0123456789abcdef", 0));
+		return (ft_int_convert_hex(va_arg(*list, unsigned int),
+				"0123456789abcdef", 0, fd));
 	else if (c == 'u')
-		return (ft_int_putnbr_base(va_arg(list, unsigned int),
-				"0123456789", 0));
+		return (ft_int_putnbr_base(va_arg(*list, unsigned int),
+				"0123456789", 0, fd));
 	else if (c == '%')
-		return (ft_int_putchar('%'));
+		return (ft_int_putchar('%', fd));
 	else
 		return (-1);
 }
@@ -50,10 +51,37 @@ int	ft_printf(char const *format, ...)
 	index = 0;
 	while (format[index])
 	{
-		if (format[index] == '%')
-			return_value += ft_choose_format(format[++index], list);
+		if (format[index] == '%' && format[index + 1])
+			return_value += ft_choose_format(format[++index], &list, 1);
+		else if (format[index] == '%')
+			return_value = -1;
 		else
-			return_value += ft_int_putchar(format[index]);
+			return_value += ft_int_putchar(format[index], 1);
+		index++;
+	}
+	va_end(list);
+	return (return_value);
+}
+
+int	ft_fprintf(int fd, char const *format, ...)
+{
+	int		index;
+	int		return_value;
+	va_list	list;
+
+	if (!format)
+		return (0);
+	va_start(list, format);
+	return_value = 0;
+	index = 0;
+	while (format[index])
+	{
+		if (format[index] == '%' && format[index + 1])
+			return_value += ft_choose_format(format[++index], &list, fd);
+		else if (format[index] == '%')
+			return_value = -1;
+		else
+			return_value += ft_int_putchar(format[index], fd);
 		index++;
 	}
 	va_end(list);
